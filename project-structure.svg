@@ -18,7 +18,7 @@
     </style>
   </defs>
   <rect width="1400" height="520" fill="#f4fbfa" />
-  <text x="50" y="58" class="title">Public portfolio &middot; sanitized publication path</text>
+  <text x="50" y="58" class="title">Public portfolio &#183; sanitized publication path</text>
   <text x="50" y="95" class="subtitle">Only reviewed public data crosses the publication boundary.</text>
 
   <rect x="50" y="190" width="280" height="155" class="box" fill="#456b35" stroke="#b5e48c" stroke-width="2" />
