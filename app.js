@@ -13,7 +13,6 @@ const state = {
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
-const SELF_DEVELOPED_LABEL = "Self-developed projects";
 const COMPANY_HISTORY_LABEL = "Company history";
 
 function isSelfDevelopedProject(project) {
@@ -110,7 +109,7 @@ function normalizeBundle(bundle) {
         architecture: record.architecture || "A documented public architecture view.",
         impact: Array.isArray(record.impact) ? record.impact.join(" ") : record.impact || "",
         employer: isSelfDeveloped
-          ? SELF_DEVELOPED_LABEL
+          ? (employer || "Self-directed project")
           : employer
             ? `Completed at ${employer}`
             : "Enterprise delivery experience",
@@ -273,12 +272,18 @@ function renderProfile(profile) {
     experienceBadge.textContent = label;
     experienceBadge.setAttribute("aria-label", label);
   }
-  $("#career-highlights").innerHTML = (profile.careerHighlights || [])
+  const highlights = (profile.careerHighlights || [])
     .map((entry) => {
       const name = typeof entry === "string" ? entry : entry?.name;
       return name ? organizationLink(name, "highlight-pill") : "";
     })
-    .join("");
+    .filter(Boolean);
+  const repoCount = Array.isArray(state.data?.repoAtlas) ? state.data.repoAtlas.length : 0;
+  const repoLabel = repoCount ? `Self-motivated projects (${repoCount})` : "Self-motivated projects";
+  highlights.push(
+    `<a class="highlight-pill highlight-pill-action" href="#repo-lab" aria-label="Open self-motivated projects section">${escapeHtml(repoLabel)} <span aria-hidden="true">&#8599;</span></a>`,
+  );
+  $("#career-highlights").innerHTML = highlights.join("");
   $("#value-pillars").innerHTML = (profile.valuePillars || [])
     .map(
       (pillar, index) =>
@@ -510,13 +515,7 @@ function renderTimeline(projects) {
         .join("")}</ol></div></li>`;
     })
     .join("");
-  const orderedSelfDeveloped = selfDeveloped.sort((first, second) => first._order - second._order);
-  const selfDevelopedMarkup = selfDeveloped.length
-    ? `<li class="timeline-company timeline-company-self reveal" data-career-group="self-developed" style="--reveal-delay:${orderedGroups.length * 75}ms"><div class="timeline-company-marker" aria-hidden="true"><span></span></div><div class="timeline-company-body"><div class="timeline-company-heading"><div><p class="eyebrow">${String(orderedGroups.length + 1).padStart(2, "0")} / Independent practice</p><h3>${SELF_DEVELOPED_LABEL}</h3></div><span class="timeline-date">Self-directed</span></div><p class="timeline-group-note">Independent engineering patterns developed outside an employer context.</p><ol class="timeline-projects" aria-label="${SELF_DEVELOPED_LABEL}">${orderedSelfDeveloped
-        .map((project, projectIndex) => renderTimelineProject(project, projectIndex))
-        .join("")}</ol></div></li>`
-    : "";
-  target.innerHTML = companyMarkup + selfDevelopedMarkup;
+  target.innerHTML = companyMarkup;
   nestTimelineChildren(target, projects);
   setupReveal();
 }
@@ -575,9 +574,6 @@ function renderRepoAtlas() {
             project.url.toLowerCase().startsWith("https://")
               ? project.url
               : "";
-          const title = publicUrl
-            ? `<a href="${escapeHtml(publicUrl)}" target="_blank" rel="noreferrer">${escapeHtml(project.name)} <span aria-hidden="true">↗</span></a>`
-            : escapeHtml(project.name);
           const repositoryName =
             project.repositoryName && project.repositoryName !== project.name
               ? `<code>${escapeHtml(project.repositoryName)}</code>`
@@ -589,7 +585,14 @@ function renderRepoAtlas() {
             project.isArchived ? "Archived" : "",
             project.isEmpty ? "Empty" : "",
           ].filter(Boolean);
-          return `<article class="repo-card" style="--repo-delay:${Math.min(index, 18) * 35}ms"><div class="repo-card-topline"><span class="repo-number">${String(index + 1).padStart(2, "0")}</span><span class="repo-visibility ${project.repositoryVisibility === "PRIVATE" ? "is-private" : "is-public"}">${project.repositoryVisibility === "PRIVATE" ? "Private" : "Public"}</span></div><h3>${title}</h3>${repositoryName}<p>${escapeHtml(project.description)}</p><div class="tag-row repo-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div></article>`;
+          const topics = Array.isArray(project.topics) ? project.topics.filter(Boolean).slice(0, 4) : [];
+          const meta = topics.length
+            ? `<div class="repo-topics" aria-label="Topics">${topics.map((topic) => `<span>${escapeHtml(topic)}</span>`).join("")}</div>`
+            : "";
+          const source = publicUrl
+            ? `<a class="repo-source-link" href="${escapeHtml(publicUrl)}" target="_blank" rel="noreferrer">Source <span aria-hidden="true">&#8599;</span></a>`
+            : `<span class="repo-source-private">Private source</span>`;
+          return `<article class="repo-card" style="--repo-delay:${Math.min(index, 18) * 35}ms"><div class="repo-card-topline"><span class="repo-number">${String(index + 1).padStart(2, "0")}</span><span class="repo-visibility ${project.repositoryVisibility === "PRIVATE" ? "is-private" : "is-public"}">${project.repositoryVisibility === "PRIVATE" ? "Private" : "Public"}</span></div><h3>${escapeHtml(project.name)}</h3>${repositoryName}<p>${escapeHtml(project.description)}</p>${meta}<div class="tag-row repo-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div><div class="repo-card-actions">${source}<button type="button" class="text-button repo-details-button" data-repo="${escapeHtml(project.id)}">Project details <span aria-hidden="true">&#8594;</span></button></div></article>`;
         })
         .join("")
     : `<p class="loading-copy">No repositories match that view. Try another search or filter.</p>`;
@@ -863,24 +866,43 @@ function clearFocus() {
 }
 
 function showPreview(type, id) {
-  const item = (
+  const collection =
     type === "project"
       ? state.data.projects
       : type === "decision"
         ? state.data.decisions
-        : state.data.notes
-  ).find((entry) => (entry.id || entry.slug) === id);
+        : type === "note"
+          ? state.data.notes
+          : Array.isArray(state.data?.repoAtlas)
+            ? state.data.repoAtlas
+            : [];
+  const item = collection.find((entry) => (entry.id || entry.slug) === id);
   if (!item) return;
   const reviewSection = (index, label, value, isHtml = false) =>
     `<section class="review-section" data-reveal-delay="${index * 70}ms" style="--review-delay:${index * 70}ms"><div class="review-section-number" aria-hidden="true">${String(index).padStart(2, "0")}</div><div><h3 class="review-section-label">${escapeHtml(label)}</h3><div class="review-section-copy">${isHtml ? value : escapeHtml(value || "Not published")}</div></div></section>`;
-  const join = (values) => (Array.isArray(values) ? values.join(" · ") : values || "Not published");
-  const body =
-    type === "project"
-      ? `<div class="review-hero"><div class="review-hero-mark" aria-hidden="true">↗</div><div><p class="eyebrow">${escapeHtml(item.title || "Project")} / full review</p><p class="review-hero-lede">${escapeHtml(item.challenge || "A public engineering project preview.")}</p><div class="review-chip-row"><span class="review-chip">${escapeHtml(item.employer || "Enterprise engineering")}</span><span class="review-chip">${escapeHtml(item.dates || "Project preview")}</span><span class="review-chip">${escapeHtml(item.domain || "Engineering project")}</span></div></div></div><div class="review-grid">${reviewSection(1, "Business challenge", item.challenge)}${reviewSection(2, "Role", item.role)}${reviewSection(3, "Solution", item.solution)}${reviewSection(4, "Architecture", item.architecture)}${reviewSection(5, "Engineering impact", item.impact)}${reviewSection(6, "Public references", renderReferences(item.references), true)}</div>`
-      : type === "decision"
-        ? `<p>${escapeHtml(item.problem)}</p><dl class="preview-detail"><div><dt>Constraints</dt><dd>${escapeHtml(join(item.constraints))}</dd></div><div><dt>Options considered</dt><dd>${escapeHtml(join(item.options))}</dd></div><div><dt>Final decision</dt><dd>${escapeHtml(item.decision)}</dd></div><div><dt>Trade-offs</dt><dd>${escapeHtml(join(item.tradeoffs))}</dd></div><div><dt>Outcome</dt><dd>${escapeHtml(item.outcome)}</dd></div><div><dt>Lessons learned</dt><dd>${escapeHtml(item.lesson)}</dd></div></dl>`
-        : `<p>${escapeHtml(item.overview)}</p><dl class="preview-detail"><div><dt>Executive overview</dt><dd>${escapeHtml(item.overview)}</dd></div><div><dt>Technology stack</dt><dd>${escapeHtml(join(item.stack))}</dd></div><div><dt>Engineering challenges</dt><dd>${escapeHtml(join(item.challenges))}</dd></div><div><dt>High-level design decisions</dt><dd>${escapeHtml(join(item.decisions))}</dd></div><div><dt>Public references</dt><dd>${renderReferences(item.references)}</dd></div></dl>`;
-  $("#preview-title").textContent = item.title;
+  const join = (values) => (Array.isArray(values) ? values.join(" ? ") : values || "Not published");
+  let body;
+  if (type === "project") {
+    body = `<div class="review-hero"><div class="review-hero-mark" aria-hidden="true">&#9670;</div><div><p class="eyebrow">${escapeHtml(item.title || "Project")} / full review</p><p class="review-hero-lede">${escapeHtml(item.challenge || "A public engineering project preview.")}</p><div class="review-chip-row"><span class="review-chip">${escapeHtml(item.employer || "Enterprise engineering")}</span><span class="review-chip">${escapeHtml(item.dates || "Project preview")}</span><span class="review-chip">${escapeHtml(item.domain || "Engineering project")}</span></div></div></div><div class="review-grid">${reviewSection(1, "Business challenge", item.challenge)}${reviewSection(2, "Role", item.role)}${reviewSection(3, "Solution", item.solution)}${reviewSection(4, "Architecture", item.architecture)}${reviewSection(5, "Engineering impact", item.impact)}${reviewSection(6, "Public references", renderReferences(item.references), true)}</div>`;
+  } else if (type === "decision") {
+    body = `<p>${escapeHtml(item.problem)}</p><dl class="preview-detail"><div><dt>Constraints</dt><dd>${escapeHtml(join(item.constraints))}</dd></div><div><dt>Options considered</dt><dd>${escapeHtml(join(item.options))}</dd></div><div><dt>Final decision</dt><dd>${escapeHtml(item.decision)}</dd></div><div><dt>Trade-offs</dt><dd>${escapeHtml(join(item.tradeoffs))}</dd></div><div><dt>Outcome</dt><dd>${escapeHtml(item.outcome)}</dd></div><div><dt>Lessons learned</dt><dd>${escapeHtml(item.lesson)}</dd></div></dl>`;
+  } else if (type === "repo") {
+    const publicUrl =
+      item.repositoryVisibility === "PUBLIC" &&
+      typeof item.url === "string" &&
+      item.url.toLowerCase().startsWith("https://")
+        ? item.url
+        : "";
+    const visibility = item.repositoryVisibility === "PRIVATE" ? "Private repository" : "Public repository";
+    const status = [item.isFork ? "Fork" : "", item.isArchived ? "Archived" : "", item.isEmpty ? "Empty" : "", !item.isFork && !item.isArchived && !item.isEmpty ? "Active" : ""].filter(Boolean).join(", ");
+    const source = publicUrl
+      ? `<a href="${escapeHtml(publicUrl)}" target="_blank" rel="noreferrer">${escapeHtml(publicUrl)}</a>`
+      : "Private repository - source link intentionally not published.";
+    body = `<div class="review-hero"><div class="review-hero-mark" aria-hidden="true">&#9670;</div><div><p class="eyebrow">Self-motivated project / repository details</p><p class="review-hero-lede">${escapeHtml(item.description || "Self-directed engineering project.")}</p><div class="review-chip-row"><span class="review-chip">${escapeHtml(visibility)}</span><span class="review-chip">${escapeHtml(item.language || "Mixed")}</span><span class="review-chip">${escapeHtml(status || "Active")}</span></div></div></div><div class="review-grid">${reviewSection(1, "Project", item.name || item.repositoryName)}${reviewSection(2, "Repository", item.repositoryName || item.name)}${reviewSection(3, "Description", item.description || "No separate repository description is recorded.")}${reviewSection(4, "Topics / focus", Array.isArray(item.topics) && item.topics.length ? item.topics.join(", ") : "No topics listed.")}${reviewSection(5, "Last activity", item.pushedAt ? `Last push: ${String(item.pushedAt).slice(0, 10)}` : "Not available")}${reviewSection(6, "Source", source, true)}</div>`;
+  } else {
+    body = `<p>${escapeHtml(item.overview)}</p><dl class="preview-detail"><div><dt>Executive overview</dt><dd>${escapeHtml(item.overview)}</dd></div><div><dt>Technology stack</dt><dd>${escapeHtml(join(item.stack))}</dd></div><div><dt>Engineering challenges</dt><dd>${escapeHtml(join(item.challenges))}</dd></div><div><dt>High-level design decisions</dt><dd>${escapeHtml(join(item.decisions))}</dd></div><div><dt>Public references</dt><dd>${renderReferences(item.references)}</dd></div></dl>`;
+  }
+  $("#preview-title").textContent = item.title || item.name || "Project details";
   $("#preview-body").innerHTML = body;
   $("#preview-dialog").showModal();
 }
@@ -956,11 +978,12 @@ function setupInteractions() {
       selectComponent(node.dataset.component);
       return;
     }
-    const target = event.target.closest("[data-project], [data-decision], [data-note]");
+    const target = event.target.closest("[data-project], [data-decision], [data-note], [data-repo]");
     if (!target) return;
     if (target.dataset.project) showPreview("project", target.dataset.project);
     if (target.dataset.decision) showPreview("decision", target.dataset.decision);
     if (target.dataset.note) showPreview("note", target.dataset.note);
+    if (target.dataset.repo) showPreview("repo", target.dataset.repo);
   });
   $("#clear-focus").addEventListener("click", clearFocus);
   $("#preview-close").addEventListener("click", () => $("#preview-dialog").close());

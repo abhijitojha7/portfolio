@@ -866,6 +866,21 @@ em {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.highlight-pill-action {
+  border-color: rgba(14, 166, 160, 0.42);
+  background: rgba(10, 59, 83, 0.72);
+  color: #9af0e8;
+  box-shadow: inset 0 0 0 1px rgba(14,166,160,0.12);
+}
+.highlight-pill-action span { color: #9af0e8; }
+.highlight-pill-action:hover,
+.highlight-pill-action:focus-visible {
+  color: #cffffa;
+  border-color: rgba(14, 166, 160, 0.72);
+  background: rgba(12, 74, 98, 0.82);
+}
+
 .timeline-company-link span,
 .highlight-pill span {
   color: var(--teal);
@@ -3096,6 +3111,15 @@ h3,
   font-size: 0.9rem;
   line-height: 1.55;
 }
+
+.repo-topics { display:flex; flex-wrap:wrap; gap:0.4rem; margin: -0.15rem 0 0.85rem; }
+.repo-topics span { color: var(--faint); font-size: 0.68rem; padding: 0.18rem 0.45rem; border-radius: 999px; border: 1px dashed rgba(133,146,166,0.28); background: rgba(255,255,255,0.45); }
+
+.repo-card-actions { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-top: 0.9rem; flex-wrap:wrap; }
+.repo-source-link { color: var(--blue); font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+.repo-source-link:hover, .repo-source-link:focus-visible { text-decoration: underline; }
+.repo-source-private { color: var(--faint); font-size: 0.74rem; }
+.repo-details-button { margin: 0; padding: 0; font-size: 0.78rem; }
 
 .repo-tags {
   margin-top: auto;
