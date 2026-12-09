@@ -7,6 +7,8 @@ const state = {
   expertiseId: null,
   filter: "All",
   query: "",
+  repoFilter: "All",
+  repoQuery: "",
 };
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -154,6 +156,22 @@ function normalizeBundle(bundle) {
   return {
     profile: bundle?.profile || profileRecord?.profile,
     projects,
+    repoAtlas: Array.isArray(bundle?.repoAtlas)
+      ? bundle.repoAtlas.map((project) => ({
+          ...project,
+          name: typeof project?.name === "string" ? project.name : "Self-directed project",
+          repositoryName:
+            typeof project?.repositoryName === "string" ? project.repositoryName : project?.name,
+          description:
+            typeof project?.description === "string" && project.description.trim()
+              ? project.description
+              : "No separate repository description is recorded.",
+          language: typeof project?.language === "string" ? project.language : "",
+          repositoryVisibility:
+            project?.repositoryVisibility === "PRIVATE" ? "PRIVATE" : "PUBLIC",
+          topics: Array.isArray(project?.topics) ? project.topics : [],
+        }))
+      : [],
     architectures,
     decisions: records
       .filter((record) => record.kind === "decision")
@@ -337,9 +355,11 @@ function visibleProjects() {
       return matchesFilter && matchesQuery;
     })
     .sort((first, second) => {
+      const firstCurrent = Number(first.title === "Intuition Backend");
+      const secondCurrent = Number(second.title === "Intuition Backend");
       const firstSelf = Number(isSelfDevelopedProject(first));
       const secondSelf = Number(isSelfDevelopedProject(second));
-      return firstSelf - secondSelf;
+      return secondCurrent - firstCurrent || firstSelf - secondSelf;
     });
 }
 
@@ -449,7 +469,9 @@ function renderTimeline(projects) {
   const target = $("#career-timeline");
   if (!target) return;
   const { companies, selfDeveloped } = splitCareerGroups(projects);
-  const orderedGroups = companies.sort(([, first], [, second]) => {
+  const orderedGroups = companies.sort(([firstEmployer, first], [secondEmployer, second]) => {
+    const firstCurrent = Number(firstEmployer === "Terarecon");
+    const secondCurrent = Number(secondEmployer === "Terarecon");
     const firstYear = Math.max(
       ...first.projects.flatMap((project) => timelineYears(project.dates)),
       0,
@@ -458,7 +480,11 @@ function renderTimeline(projects) {
       ...second.projects.flatMap((project) => timelineYears(project.dates)),
       0,
     );
-    return secondYear - firstYear || first.order - second.order;
+    return (
+      secondCurrent - firstCurrent ||
+      secondYear - firstYear ||
+      first.order - second.order
+    );
   });
   if (!orderedGroups.length && !selfDeveloped.length) {
     target.innerHTML = '<li class="loading-copy">No public timeline entries are available.</li>';
@@ -509,6 +535,68 @@ function renderPreviews() {
     )
     .join("");
   setupReveal();
+}
+
+function visibleRepoAtlas() {
+  const query = state.repoQuery.trim().toLowerCase();
+  const repoAtlas = Array.isArray(state.data?.repoAtlas) ? state.data.repoAtlas : [];
+  return repoAtlas.filter((project) => {
+    const matchesVisibility = state.repoFilter === "All" || project.repositoryVisibility === state.repoFilter;
+    const searchable = [
+      project.name,
+      project.repositoryName,
+      project.description,
+      project.language,
+      ...(Array.isArray(project.topics) ? project.topics : []),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return matchesVisibility && (!query || searchable.includes(query));
+  });
+}
+
+function renderRepoAtlas() {
+  const target = $("#repo-atlas-grid");
+  if (!target) return;
+  const repoAtlas = Array.isArray(state.data?.repoAtlas) ? state.data.repoAtlas : [];
+  const projects = visibleRepoAtlas();
+  const totalCount = $("#repo-lab-total");
+  const resultCount = $("#repo-lab-count");
+  if (totalCount) totalCount.textContent = String(repoAtlas.length || "all");
+  if (resultCount) resultCount.textContent = `${projects.length} of ${repoAtlas.length}`;
+
+  target.innerHTML = projects.length
+    ? projects
+        .map((project, index) => {
+          const publicUrl =
+            project.repositoryVisibility === "PUBLIC" &&
+            typeof project.url === "string" &&
+            project.url.toLowerCase().startsWith("https://")
+              ? project.url
+              : "";
+          const title = publicUrl
+            ? `<a href="${escapeHtml(publicUrl)}" target="_blank" rel="noreferrer">${escapeHtml(project.name)} <span aria-hidden="true">↗</span></a>`
+            : escapeHtml(project.name);
+          const repositoryName =
+            project.repositoryName && project.repositoryName !== project.name
+              ? `<code>${escapeHtml(project.repositoryName)}</code>`
+              : `<code>${escapeHtml(project.repositoryName || project.name)}</code>`;
+          const tags = [
+            project.language || "Mixed",
+            project.repositoryVisibility === "PRIVATE" ? "Private repository" : "Public repository",
+            project.isFork ? "Fork" : "",
+            project.isArchived ? "Archived" : "",
+            project.isEmpty ? "Empty" : "",
+          ].filter(Boolean);
+          return `<article class="repo-card" style="--repo-delay:${Math.min(index, 18) * 35}ms"><div class="repo-card-topline"><span class="repo-number">${String(index + 1).padStart(2, "0")}</span><span class="repo-visibility ${project.repositoryVisibility === "PRIVATE" ? "is-private" : "is-public"}">${project.repositoryVisibility === "PRIVATE" ? "Private" : "Public"}</span></div><h3>${title}</h3>${repositoryName}<p>${escapeHtml(project.description)}</p><div class="tag-row repo-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div></article>`;
+        })
+        .join("")
+    : `<p class="loading-copy">No repositories match that view. Try another search or filter.</p>`;
+
+  $$("[data-repo-filter]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.repoFilter === state.repoFilter));
+  });
 }
 
 function renderScenarioNav() {
@@ -844,6 +932,16 @@ function setupInteractions() {
     renderFilters();
     renderProjects();
   });
+  $("#repo-lab-search")?.addEventListener("input", (event) => {
+    state.repoQuery = event.target.value;
+    renderRepoAtlas();
+  });
+  $("#repo-lab-filters")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-repo-filter]");
+    if (!button) return;
+    state.repoFilter = button.dataset.repoFilter;
+    renderRepoAtlas();
+  });
   $("#scenario-nav").addEventListener("click", (event) => {
     const button = event.target.closest("[data-scenario]");
     if (button) selectScenario(button.dataset.scenario);
@@ -905,11 +1003,12 @@ async function load() {
     renderProfile(state.data.profile);
     renderFilters();
     renderProjects();
+    renderRepoAtlas();
     renderTimeline(state.data.projects);
     renderPreviews();
     selectScenario(state.data.architectures[0]?.id);
     $("#status").textContent =
-      `${state.data.projects.length} sanitized projects · publication-approved`;
+      `${state.data.projects.length} flagship projects · ${state.data.repoAtlas.length} repositories · publication-approved`;
     setupReveal();
     handleHash();
   } catch (error) {

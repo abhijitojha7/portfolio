@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#f4fbfa" />
     <meta
       name="description"
-      content="Abhijit Ojha — Staff Software Engineer designing reliable enterprise systems."
+      content="Abhijit Ojha — Principal Software Engineer designing reliable enterprise systems."
     />
-    <title>Abhijit Ojha — Staff Software Engineer</title>
+    <title>Abhijit Ojha — Principal Software Engineer</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,8 +43,9 @@
           <strong>Abhijit Ojha</strong>
         </a>
         <div class="nav-links">
-          <a href="#work">Work</a><a href="#architecture">Explorer</a
-          ><a href="#decisions">Journal</a><a href="#contact">Contact</a>
+          <a href="#work">Work</a><a href="#repo-lab">Repo Lab</a
+          ><a href="#architecture">Explorer</a><a href="#decisions">Journal</a
+          ><a href="#contact">Contact</a>
         </div>
         <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
       </nav>
@@ -56,7 +57,7 @@
             <span class="status-dot" aria-hidden="true"></span
             ><span id="availability">Open to Staff+ engineering leadership conversations</span>
           </p>
-          <p class="hero-kicker" id="profile-role">Staff Software Engineer</p>
+          <p class="hero-kicker" id="profile-role">Principal Software Engineer</p>
           <div class="hero-name-lockup">
             <h1 id="profile-name">Abhijit Ojha</h1>
           </div>
@@ -64,8 +65,8 @@
             I turn complex systems into clear, durable engineering decisions.
           </p>
           <p class="hero-introduction" id="profile-introduction">
-            Staff Software Engineer with 13+ years of experience building enterprise software across
-            Healthcare, Logistics, Retail, and Product Engineering.
+            Principal Software Engineer with 13+ years of experience building enterprise software
+            across Healthcare, Logistics, Retail, and Product Engineering.
           </p>
           <p class="hero-supporting" id="profile-supporting">
             I connect architecture, hands-on delivery, and calm technical leadership to help teams
@@ -75,6 +76,11 @@
             <span class="credibility-label">Career highlights</span>
             <div id="career-highlights" class="highlight-row"></div>
           </div>
+          <aside class="current-build" aria-label="Currently building">
+            <span class="current-build-label">Latest organization · current project</span>
+            <strong>Terarecon <span aria-hidden="true">↗</span></strong>
+            <p><em>Intuition Backend</em> · Principal Software Engineer</p>
+          </aside>
           <div class="hero-actions">
             <a class="button button-primary" href="#work"
               >Explore the work <span aria-hidden="true">↓</span></a
@@ -92,14 +98,14 @@
         </div>
         <div
           class="hero-art reveal"
-          aria-label="Staff Software Engineer expertise map"
+          aria-label="Principal Software Engineer expertise map"
           role="group"
         >
           <div class="hero-grid"></div>
           <div class="hero-ring ring-one"></div>
           <div class="hero-ring ring-two"></div>
           <div class="hero-ring ring-three"></div>
-          <div class="expertise-orbit" aria-label="Staff Software Engineer expertise map">
+          <div class="expertise-orbit" aria-label="Principal Software Engineer expertise map">
             <svg
               id="expertise-paths"
               class="expertise-paths"
@@ -192,7 +198,7 @@
         <div class="section-heading-row">
           <div>
             <p class="eyebrow">02 / Selected work</p>
-            <h2 id="work-heading">18 projects.<br /><em>One engineering pattern.</em></h2>
+            <h2 id="work-heading">20 projects.<br /><em>One engineering pattern.</em></h2>
           </div>
         </div>
         <div class="work-toolbar">
@@ -214,6 +220,50 @@
           <p class="loading-copy">Loading public work…</p>
         </div>
       </section>
+      <section id="repo-lab" class="section shell repo-lab" aria-labelledby="repo-lab-heading">
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">03 / Self-motivated projects</p>
+            <h2 id="repo-lab-heading">
+              A broader engineering lab.<br /><em>Every repository, clearly framed.</em>
+            </h2>
+          </div>
+          <p class="section-heading-note">
+            Independent experiments, products, automation, learning tools, and reusable utilities
+            across <span id="repo-lab-total">all</span> repositories. Private work is listed without
+            exposing source links or private material.
+          </p>
+        </div>
+        <div class="work-toolbar repo-lab-toolbar">
+          <label class="search-field"
+            ><span class="sr-only">Search self-motivated projects</span
+            ><input
+              id="repo-lab-search"
+              type="search"
+              placeholder="Search projects, languages, topics, or repository names"
+          /></label>
+          <div
+            id="repo-lab-filters"
+            class="filter-row"
+            role="group"
+            aria-label="Filter self-motivated projects by visibility"
+          >
+            <button class="filter-button" type="button" data-repo-filter="All" aria-pressed="true">
+              All
+            </button>
+            <button class="filter-button" type="button" data-repo-filter="PUBLIC" aria-pressed="false">
+              Public
+            </button>
+            <button class="filter-button" type="button" data-repo-filter="PRIVATE" aria-pressed="false">
+              Private
+            </button>
+          </div>
+          <span id="repo-lab-count" class="repo-lab-count" aria-live="polite"></span>
+        </div>
+        <div id="repo-atlas-grid" class="repo-atlas-grid">
+          <p class="loading-copy">Loading self-motivated projects…</p>
+        </div>
+      </section>
       <section
         id="architecture"
         class="section architecture-section"
@@ -222,7 +272,7 @@
         <div class="shell">
           <div class="section-heading-row">
             <div>
-              <p class="eyebrow">03 / Signature moment</p>
+              <p class="eyebrow">04 / Signature moment</p>
               <h2 id="architecture-heading">
                 Focus on the<br /><em>decision inside the system.</em>
               </h2>
@@ -290,7 +340,7 @@
       <section id="decisions" class="section shell" aria-labelledby="decisions-heading">
         <div class="section-heading-row">
           <div>
-            <p class="eyebrow">04 / Decision journal</p>
+            <p class="eyebrow">05 / Decision journal</p>
             <h2 id="decisions-heading">The reasoning behind<br /><em>the result.</em></h2>
           </div>
           <p class="section-heading-note">
@@ -304,7 +354,7 @@
       <section id="notes" class="section shell" aria-labelledby="notes-heading">
         <div class="section-heading-row">
           <div>
-            <p class="eyebrow">05 / Technical notes</p>
+            <p class="eyebrow">06 / Technical notes</p>
             <h2 id="notes-heading">Depth, when you<br /><em>want to go there.</em></h2>
           </div>
           <p class="section-heading-note">
@@ -318,7 +368,7 @@
       <section id="contact" class="section shell contact-section" aria-labelledby="contact-heading">
         <div class="contact-card">
           <div>
-            <p class="eyebrow">06 / Contact</p>
+            <p class="eyebrow">07 / Contact</p>
             <h2 id="contact-heading">Have a hard system<br /><em>worth making clearer?</em></h2>
             <p>
               Tell me what you’re building, where it’s stuck, or what the team needs next. I’m
