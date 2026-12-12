@@ -1045,15 +1045,21 @@ async function load() {
   }
 }
 
+function setVisitorCount(visitorCount, text) {
+  const message = typeof text === "string" ? text : "";
+  visitorCount.textContent = message;
+  visitorCount.hidden = !message;
+}
+
 function loadVisitorCount() {
   const visitorCount = $("#visitor-count");
   if (!visitorCount) return;
 
-  visitorCount.textContent = "Visitor count unavailable";
+  setVisitorCount(visitorCount, "");
   const counter = window.PdepVisitorCounter;
   const href = typeof window.location?.href === "string" ? window.location.href : "";
   if (counter?.isDemoMode?.(href) === true && typeof counter.demoCount === "function") {
-    visitorCount.textContent = `Demo visitors today: ${counter.demoCount()}`;
+    setVisitorCount(visitorCount, `Demo visitors today: ${counter.demoCount()}`);
     return;
   }
   const endpoint = visitorCount.dataset.visitorCounterEndpoint || "";
@@ -1062,13 +1068,13 @@ function loadVisitorCount() {
   Promise.resolve()
     .then(() => window.PdepVisitorCounter.fetchCount(endpoint))
     .then((count) => {
-      visitorCount.textContent =
-        Number.isSafeInteger(count) && count >= 0
-          ? `Visitors today: ${count}`
-          : "Visitor count unavailable";
+      setVisitorCount(
+        visitorCount,
+        Number.isSafeInteger(count) && count >= 0 ? `Visitors today: ${count}` : "",
+      );
     })
     .catch(() => {
-      visitorCount.textContent = "Visitor count unavailable";
+      setVisitorCount(visitorCount, "");
     });
 }
 

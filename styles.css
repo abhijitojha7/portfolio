@@ -1745,6 +1745,9 @@ em {
   color: var(--teal);
   white-space: nowrap;
 }
+.visitor-count[hidden] {
+  display: none;
+}
 .loading-copy {
   color: var(--faint);
   font:
