@@ -842,6 +842,8 @@ function selectComponent(id) {
 
 function applyFocusMode() {
   const selected = state.componentId;
+  const overviewButton = $("#clear-focus");
+  if (overviewButton) overviewButton.classList.toggle("is-active", Boolean(selected));
   $$(".diagram-node").forEach((node) => {
     node.classList.toggle("is-selected", Boolean(selected && node.dataset.component === selected));
     node.classList.toggle("is-dimmed", Boolean(selected && node.dataset.component !== selected));
@@ -858,7 +860,14 @@ function applyFocusMode() {
     packet.classList.toggle("is-active", Boolean(selected && connected));
   });
 }
-function clearFocus() {
+function clearFocus({ resetScenario = false } = {}) {
+  const firstScenarioId = state.data?.architectures?.[0]?.id;
+  if (resetScenario && firstScenarioId) {
+    state.componentId = null;
+    selectScenario(firstScenarioId);
+    announce("Architecture overview restored.");
+    return;
+  }
   if (!state.componentId) return;
   state.componentId = null;
   selectScenario(state.scenarioId);
@@ -985,7 +994,7 @@ function setupInteractions() {
     if (target.dataset.note) showPreview("note", target.dataset.note);
     if (target.dataset.repo) showPreview("repo", target.dataset.repo);
   });
-  $("#clear-focus").addEventListener("click", clearFocus);
+  $("#clear-focus").addEventListener("click", () => clearFocus({ resetScenario: true }));
   $("#preview-close").addEventListener("click", () => $("#preview-dialog").close());
   $("#preview-dialog").addEventListener("click", (event) => {
     if (event.target === $("#preview-dialog")) $("#preview-dialog").close();
