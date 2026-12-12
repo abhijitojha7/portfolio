@@ -3930,3 +3930,15 @@ h3,
 :focus:not(:focus-visible) {
   outline: none;
 }
+
+/* Suppress the blinking text caret outside real form fields. */
+html {
+  caret-color: transparent;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: auto;
+}
