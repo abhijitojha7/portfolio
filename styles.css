@@ -3920,3 +3920,13 @@ h3,
     animation: none;
   }
 }
+
+/* Pointer polish: no tap flash and no focus ring on mouse clicks.
+   Keyboard focus stays visible through :focus-visible. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
