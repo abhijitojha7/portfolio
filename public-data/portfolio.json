@@ -1790,6 +1790,26 @@
     },
     {
       "id": "public-repo-27",
+      "repositoryName": "Ideogram-ImageEdit",
+      "name": "Ideogram Studio",
+      "description": "Windows desktop studio for Ideogram 4.6 image generation and editing, bundling the ComfyUI runtime, model manager, gallery, and reference workflow in one local project.",
+      "language": "Python",
+      "repositoryVisibility": "PRIVATE",
+      "isFork": false,
+      "isArchived": false,
+      "isEmpty": false,
+      "topics": [
+        "ComfyUI",
+        "Ideogram",
+        "Image generation",
+        "GGUF",
+        "Python",
+        "Local AI"
+      ],
+      "pushedAt": "2026-12-12T07:57:26Z"
+    },
+    {
+      "id": "public-repo-28",
       "repositoryName": "ImageCompressor",
       "name": "Image Compressor + Converter",
       "description": "Compress or convert images with a small desktop utility.",
@@ -1805,7 +1825,7 @@
       "pushedAt": "2026-09-23T10:14:36Z"
     },
     {
-      "id": "public-repo-28",
+      "id": "public-repo-29",
       "repositoryName": "IndianLawBook",
       "name": "Indian LawBook Research",
       "description": "Local Indian legal research app with categorized laws, landmark judgments, keyword filters, and incident-style scenario search.",
@@ -1823,7 +1843,7 @@
       "pushedAt": "2026-07-05T19:04:18Z"
     },
     {
-      "id": "public-repo-29",
+      "id": "public-repo-30",
       "repositoryName": "Issuu-PDF-Downloader",
       "name": "Issuu PDF Downloader",
       "description": "Lightweight Express.js app for previewing and downloading Issuu documents as PDFs from a pasted URL.",
@@ -1840,7 +1860,7 @@
       "pushedAt": "2026-03-03T17:25:28Z"
     },
     {
-      "id": "public-repo-30",
+      "id": "public-repo-31",
       "repositoryName": "kilo-free-proxy",
       "name": "Kilo Free Proxy",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -1853,7 +1873,7 @@
       "pushedAt": "2026-11-06T10:22:37Z"
     },
     {
-      "id": "public-repo-31",
+      "id": "public-repo-32",
       "repositoryName": "KnowledgeHubAI",
       "name": "KnowledgeHub AI",
       "description": "Private offline-first knowledge platform for Windows that indexes local folders, runs cited hybrid search, answers questions, compares sources, builds a knowledge graph, and generates documentation from a tray app and browser UI.",
@@ -1872,7 +1892,7 @@
       "pushedAt": "2026-09-04T08:10:07Z"
     },
     {
-      "id": "public-repo-32",
+      "id": "public-repo-33",
       "repositoryName": "MeetingTranscribe",
       "name": "MeetingTranscribe",
       "description": "Windows desktop app that turns meeting recordings into speaker-labeled transcripts and summaries with gist, key points, decisions, and action items, fully local after setup.",
@@ -1891,7 +1911,7 @@
       "pushedAt": "2026-10-16T08:53:53Z"
     },
     {
-      "id": "public-repo-33",
+      "id": "public-repo-34",
       "repositoryName": "MeetVault",
       "name": "MeetVault Local Meeting Knowledge Vault",
       "description": "Fully local meeting-intelligence vault producing searchable transcripts, summaries, decisions, actions, risks, spoken briefs, and exports, powered by whisper.cpp, llama.cpp, and SQLite FTS5.",
@@ -1912,7 +1932,7 @@
       "url": "https://github.com/aojha111/MeetVault"
     },
     {
-      "id": "public-repo-34",
+      "id": "public-repo-35",
       "repositoryName": "opencode-free-proxy",
       "name": "Opencode Free Proxy",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -1925,7 +1945,7 @@
       "pushedAt": "2026-11-05T06:44:01Z"
     },
     {
-      "id": "public-repo-35",
+      "id": "public-repo-36",
       "repositoryName": "OpenCodeVSIX",
       "name": "OpenCode Visual Studio AI Workspace",
       "description": "Visual Studio 2026 extension that brings chat, memory, review, and git intelligence into the IDE, routing through OpenCode CLI or OpenAI/Anthropic-compatible endpoints.",
@@ -1944,7 +1964,7 @@
       "pushedAt": "2026-11-30T12:58:40Z"
     },
     {
-      "id": "public-repo-36",
+      "id": "public-repo-37",
       "repositoryName": "PhonicsClips",
       "name": "PhonicsClips Language Learning",
       "description": "Reusable audio-synchronized phonics mouth clips for English, Hindi, and Odia, each shipped as a self-contained MP4 with a verification webpage.",
@@ -1962,7 +1982,7 @@
       "pushedAt": "2026-07-19T10:46:04Z"
     },
     {
-      "id": "public-repo-37",
+      "id": "public-repo-38",
       "repositoryName": "ProjectIntelligenceViewer",
       "name": "Project Intelligence Viewer",
       "description": "Windows-first local software intelligence app that discovers Git repositories, incrementally indexes source and configuration into SQLite FTS5, extracts dependency and architecture signals, and serves a desktop-style Angular UI.",
@@ -1981,7 +2001,7 @@
       "pushedAt": "2026-09-22T15:50:13Z"
     },
     {
-      "id": "public-repo-38",
+      "id": "public-repo-39",
       "repositoryName": "PromptGuides",
       "name": "PromptGuides",
       "description": "Self-directed project; no separate repository description is recorded.",
@@ -1994,7 +2014,7 @@
       "pushedAt": "2026-07-30T11:14:43Z"
     },
     {
-      "id": "public-repo-39",
+      "id": "public-repo-40",
       "repositoryName": "RapidCopy",
       "name": "RapidCopy",
       "description": "Self-directed project; the repository is currently empty.",
@@ -2007,7 +2027,7 @@
       "pushedAt": "2026-09-11T18:10:53Z"
     },
     {
-      "id": "public-repo-40",
+      "id": "public-repo-41",
       "repositoryName": "ScreenLockActive",
       "name": "ScreenLockActive",
       "description": "Self-directed Python project; no separate repository description is recorded.",
@@ -2020,7 +2040,7 @@
       "pushedAt": "2026-10-23T07:39:43Z"
     },
     {
-      "id": "public-repo-41",
+      "id": "public-repo-42",
       "repositoryName": "SpendAnalyser",
       "name": "SpendAnalyser",
       "description": "Self-directed Kotlin project; no separate repository description is recorded.",
@@ -2033,7 +2053,7 @@
       "pushedAt": "2026-07-23T05:37:52Z"
     },
     {
-      "id": "public-repo-42",
+      "id": "public-repo-43",
       "repositoryName": "SystemDesign",
       "name": "SystemDesign",
       "description": "Self-directed C# project; no separate repository description is recorded.",
@@ -2046,7 +2066,7 @@
       "pushedAt": "2026-06-23T19:42:56Z"
     },
     {
-      "id": "public-repo-43",
+      "id": "public-repo-44",
       "repositoryName": "TinyTune-Android-Music",
       "name": "TinyTune Android Music",
       "description": "Tiny Tunes Android music app for kids",
@@ -2059,7 +2079,7 @@
       "pushedAt": "2026-07-18T18:41:48Z"
     },
     {
-      "id": "public-repo-44",
+      "id": "public-repo-45",
       "repositoryName": "Toddler-Speech-Trainer",
       "name": "Toddler Speech Trainer",
       "description": "Multilingual Android learning app for toddlers focused on Odia, Hindi, and English phonetics, with original mouth-position animation, script-aware text, and device TTS.",
@@ -2078,7 +2098,7 @@
       "pushedAt": "2026-11-11T16:33:51Z"
     },
     {
-      "id": "public-repo-45",
+      "id": "public-repo-46",
       "repositoryName": "ToddlerApps",
       "name": "ToddlerApps",
       "description": "Toddlify workspace: an offline-first educational Flutter ecosystem for children aged 2-6 built on a shared core SDK.",
@@ -2096,7 +2116,7 @@
       "pushedAt": "2026-11-11T16:33:48Z"
     },
     {
-      "id": "public-repo-46",
+      "id": "public-repo-47",
       "repositoryName": "TradeAnalyser",
       "name": "TradeAnalyser",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -2109,7 +2129,7 @@
       "pushedAt": "2026-07-23T06:05:03Z"
     },
     {
-      "id": "public-repo-47",
+      "id": "public-repo-48",
       "repositoryName": "unlicode",
       "name": "Unlicode Offline Coding Agent",
       "description": "Open-source IDE for unlimited agent tokens and requests powered by local LLMs, with a SWE agent built on the Kilo Code extension.",
@@ -2127,7 +2147,7 @@
       "pushedAt": "2026-06-30T15:29:42Z"
     },
     {
-      "id": "public-repo-48",
+      "id": "public-repo-49",
       "repositoryName": "VeloNet",
       "name": "VeloNet",
       "description": "Windows .NET 9 solution with a WPF dashboard, a LocalSystem-compatible service, a named-pipe control protocol, and a fail-safe WFP session owner for network control.",
@@ -2146,7 +2166,7 @@
       "pushedAt": "2026-09-13T15:44:12Z"
     },
     {
-      "id": "public-repo-49",
+      "id": "public-repo-50",
       "repositoryName": "VideoAI_AgentKit",
       "name": "Science Video AI Agent Kit",
       "description": "Specification and scaffolding for a Windows desktop app that generates science videos locally, from topic to finished MP4, with no paid AI APIs.",
@@ -2164,7 +2184,7 @@
       "pushedAt": "2026-10-01T07:48:35Z"
     },
     {
-      "id": "public-repo-50",
+      "id": "public-repo-51",
       "repositoryName": "VideoForge",
       "name": "VideoForge",
       "description": "Self-directed Python project; no separate repository description is recorded.",
@@ -2177,7 +2197,7 @@
       "pushedAt": "2026-10-25T18:49:05Z"
     },
     {
-      "id": "public-repo-51",
+      "id": "public-repo-52",
       "repositoryName": "VidPlayLoop",
       "name": "VidPlayLoop Channel Queue",
       "description": "Windows tray app that plays every video from a YouTube channel in sequence, visible or headless, blocking preroll and overlay ads.",
@@ -2195,7 +2215,7 @@
       "pushedAt": "2026-10-24T15:06:03Z"
     },
     {
-      "id": "public-repo-52",
+      "id": "public-repo-53",
       "repositoryName": "VMDesk",
       "name": "VMDesk Connection Manager",
       "description": "Offline-first Windows x64 VM and Remote Desktop connection manager storing metadata in SQLite and passwords only in Windows Credential Manager, with native RDP sessions via the ActiveX control.",
@@ -2216,7 +2236,7 @@
       "url": "https://github.com/aojha111/VMDesk"
     },
     {
-      "id": "public-repo-53",
+      "id": "public-repo-54",
       "repositoryName": "WhatsAppChatOpener-ChromeExtension",
       "name": "WhatsAppChatOpener ChromeExtension",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -2229,7 +2249,7 @@
       "pushedAt": "2026-06-29T17:41:45Z"
     },
     {
-      "id": "public-repo-54",
+      "id": "public-repo-55",
       "repositoryName": "whiteboard",
       "name": "Whiteboard",
       "description": "Self-directed C++ project; no separate repository description is recorded.",
@@ -2242,7 +2262,7 @@
       "pushedAt": "2026-07-19T06:01:37Z"
     },
     {
-      "id": "public-repo-55",
+      "id": "public-repo-56",
       "repositoryName": "YoutubeShorts",
       "name": "Offline Vertical Shorts Renderer",
       "description": "Offline 1080x1920 short-video renderer that turns a scene JSON into a finished vertical short with local TTS, licensed photos, word-synced captions, a generated music bed, and ffmpeg encoding.",
@@ -2261,7 +2281,7 @@
       "pushedAt": "2026-12-09T05:39:40Z"
     },
     {
-      "id": "public-repo-56",
+      "id": "public-repo-57",
       "repositoryName": "YoutubeVideoEditor",
       "name": "YoutubeVideoEditor",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
