@@ -285,40 +285,55 @@
             </p>
           </div>
           <div class="explorer">
-            <aside class="scenario-rail" aria-label="Architecture scenarios">
-              <p class="rail-label">Scenarios</p>
-              <div id="scenario-nav"><p class="loading-copy">Loading scenarios…</p></div>
-              <p class="rail-hint">
-                Keyboard: Tab to a scenario, Enter to focus a component, Esc to return to overview.
-              </p>
-            </aside>
-            <div class="diagram-panel">
-              <div class="diagram-panel-top">
-                <div>
-                  <p class="eyebrow" id="scenario-flow">Documented flow</p>
-                  <h3 id="scenario-title">Architecture Explorer</h3>
-                  <p id="scenario-summary">
-                    A curated, accessible view of engineering relationships.
+            <div class="explorer-stage">
+              <div class="explorer-toolbar">
+                <div class="scenario-rail" aria-label="Architecture scenarios">
+                  <p class="rail-label">Scenarios</p>
+                  <div id="scenario-nav" class="scenario-nav">
+                    <p class="loading-copy">Loading scenarios…</p>
+                  </div>
+                </div>
+                <div class="explorer-tools">
+                  <span class="focus-mode-chip"><i aria-hidden="true"></i>Focus mode</span>
+                  <button class="clear-focus" id="clear-focus" type="button">
+                    Overview <span aria-hidden="true">Esc</span>
+                  </button>
+                </div>
+              </div>
+              <div class="diagram-panel">
+                <div class="diagram-panel-top">
+                  <div>
+                    <p class="eyebrow" id="scenario-flow">Documented flow</p>
+                    <h3 id="scenario-title">Architecture Explorer</h3>
+                    <p id="scenario-summary">
+                      A curated, accessible view of engineering relationships.
+                    </p>
+                  </div>
+                </div>
+                <div id="diagram" class="diagram" role="group" aria-labelledby="diagram-label">
+                  <span id="diagram-label" class="sr-only"
+                    >Interactive architecture diagram. Select a component to focus its
+                    relationships.</span
+                  >
+                </div>
+                <div class="diagram-foot">
+                  <details class="text-equivalent">
+                    <summary>Read the diagram in text</summary>
+                    <p id="diagram-text">The complete text equivalent appears here.</p>
+                  </details>
+                  <p class="rail-hint">
+                    Keyboard: Tab to a scenario, Enter to focus a component, Esc to return to
+                    overview.
                   </p>
                 </div>
-                <button class="clear-focus" id="clear-focus" type="button">
-                  Overview <span aria-hidden="true">Esc</span>
-                </button>
               </div>
-              <div id="diagram" class="diagram" role="group" aria-labelledby="diagram-label">
-                <span id="diagram-label" class="sr-only"
-                  >Interactive architecture diagram. Select a component to focus its
-                  relationships.</span
-                >
-              </div>
-              <details class="text-equivalent">
-                <summary>Read the diagram in text</summary>
-                <p id="diagram-text">The complete text equivalent appears here.</p>
-              </details>
             </div>
             <aside id="architecture-detail" class="detail-panel" aria-labelledby="detail-title">
-              <div class="detail-breadcrumb">
-                <span aria-hidden="true">↳</span><span id="breadcrumb">Architecture overview</span>
+              <div class="detail-topline">
+                <div class="detail-breadcrumb">
+                  <span aria-hidden="true">↳</span><span id="breadcrumb">Architecture overview</span>
+                </div>
+                <span class="detail-live" aria-hidden="true">Inspector</span>
               </div>
               <p class="eyebrow" id="detail-eyebrow">Architecture overview</p>
               <h3 id="detail-title">Choose a component</h3>

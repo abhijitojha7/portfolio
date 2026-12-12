@@ -281,7 +281,7 @@ function renderProfile(profile) {
   const repoCount = Array.isArray(state.data?.repoAtlas) ? state.data.repoAtlas.length : 0;
   const repoLabel = repoCount ? `Self-motivated projects (${repoCount})` : "Self-motivated projects";
   highlights.push(
-    `<a class="highlight-pill highlight-pill-action" href="#repo-lab" aria-label="Open self-motivated projects section">${escapeHtml(repoLabel)} <span aria-hidden="true">&#8599;</span></a>`,
+    `<a class="highlight-pill highlight-pill-action" href="#repo-lab">${escapeHtml(repoLabel)} <span aria-hidden="true">&#8599;</span></a>`,
   );
   $("#career-highlights").innerHTML = highlights.join("");
   $("#value-pillars").innerHTML = (profile.valuePillars || [])
@@ -662,8 +662,8 @@ const UML_PRIMARY_LANE = Object.freeze({
   "clinical-viewers": { x: 86, y: 46 },
 });
 const UML_DEPLOYMENT_LANE = Object.freeze({
-  "on-premises": { x: 56, y: 76 },
-  cloud: { x: 72, y: 76 },
+  "on-premises": { x: 49, y: 76 },
+  cloud: { x: 77, y: 76 },
 });
 const UML_NODE_POSITIONS = Object.freeze({ ...UML_PRIMARY_LANE, ...UML_DEPLOYMENT_LANE });
 
@@ -775,7 +775,7 @@ function renderDiagram(scenario) {
     .map((component, index) => {
       const anchor = componentAnchor(component, index, count);
       const deploymentClass = component.type === "deployment" ? " is-deployment" : "";
-      return `<button class="diagram-node${deploymentClass}" type="button" data-component="${escapeHtml(component.id)}" data-node-type="${escapeHtml(component.type)}" style="left:${anchor.x}%;top:${anchor.y}%;" aria-label="Focus ${escapeHtml(component.name)}">${nodeIcon(component)}<span class="node-label">${escapeHtml(component.name)}</span><span class="node-type">${escapeHtml(component.type)}</span></button>`;
+      return `<button class="diagram-node${deploymentClass}" type="button" data-component="${escapeHtml(component.id)}" data-node-type="${escapeHtml(component.type)}" style="left:${anchor.x}%;top:${anchor.y}%;">${nodeIcon(component)}<span class="node-label">${escapeHtml(component.name)}</span><span class="node-type">${escapeHtml(component.type)}</span><span class="sr-only">Focus this component</span></button>`;
     })
     .join("")}`;
   $("#diagram-text").textContent = scenario.textEquivalent;

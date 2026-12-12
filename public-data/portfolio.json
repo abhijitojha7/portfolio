@@ -1345,39 +1345,58 @@
       "id": "public-repo-01",
       "repositoryName": "AgentPromptGenrator",
       "name": "PromptCompress AI",
-      "description": "PromptCompress AI is a Qt desktop app for Windows that compresses raw ideas into dense, AI-agent-friendly system prompts. It uses internet-backed context by default and can switch to a local Ollama model when you want offline/local inference.",
+      "description": "Qt desktop app that compresses raw ideas into dense, agent-ready system prompts, with internet-backed context lookup and a local Ollama fallback.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Qt",
+        "Python",
+        "Ollama",
+        "Prompt engineering",
+        "OpenAI",
+        "Anthropic"
+      ],
       "pushedAt": "2026-06-30T09:30:44Z"
     },
     {
       "id": "public-repo-02",
       "repositoryName": "AI-Upscale",
       "name": "AI Upscale",
-      "description": "Windows app that upscales a single image or a whole folder to 4K (longest edge exactly 3840px). Two engines",
+      "description": "Windows 4K image upscaler with a faithful RealESRGAN pipeline and an optional diffusion pass for photoreal detail, working on a single image or a whole folder.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "RealESRGAN",
+        "ControlNet",
+        "CUDA",
+        "Python",
+        "Image processing"
+      ],
       "pushedAt": "2026-10-09T17:17:27Z"
     },
     {
       "id": "public-repo-03",
       "repositoryName": "AIShortsStudio",
       "name": "AI Shorts Studio",
-      "description": "Offline-first Windows AI Shorts generator for two persistent fictional adult characters",
+      "description": "Offline-first Windows studio for generating 9:16 AI Shorts for two persistent fictional characters, with staged 1080p to 4K export.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Local AI",
+        "Video generation"
+      ],
       "pushedAt": "2026-10-02T18:05:03Z"
     },
     {
@@ -1397,26 +1416,36 @@
       "id": "public-repo-05",
       "repositoryName": "AllConverter",
       "name": "AllConverter Media Toolkit",
-      "description": "Windows desktop app for converting common audio and video formats with ffmpeg.",
+      "description": "Windows desktop toolkit for converting common audio and video formats with ffmpeg, wrapped in a PySide6 interface.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "PySide6",
+        "ffmpeg",
+        "Python",
+        "Media conversion"
+      ],
       "pushedAt": "2026-09-06T14:28:37Z"
     },
     {
       "id": "public-repo-06",
       "repositoryName": "AnimateStories",
       "name": "AnimateStories",
-      "description": "Panchatantra animated story generation project with story-wise planning files, render scripts, tests, and 4K sample render pipeline.",
+      "description": "Panchatantra animated-story pipeline with story planning, render scripts, tests, and a 4K sample render workflow in English and Hindi.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Animation",
+        "Video rendering",
+        "Localization"
+      ],
       "pushedAt": "2026-07-23T06:13:25Z"
     },
     {
@@ -1434,32 +1463,26 @@
     },
     {
       "id": "public-repo-08",
-      "repositoryName": "AOjha",
-      "name": "AOjha",
-      "description": "Self-directed project; the repository is currently empty.",
-      "language": "",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": true,
-      "topics": [],
-      "pushedAt": "2025-02-20T10:26:48Z"
-    },
-    {
-      "id": "public-repo-09",
       "repositoryName": "archgen_studio",
       "name": "ArchGen Studio",
-      "description": "ArchGen Studio turns architectural diagrams, blueprints, whitepapers, and slide decks into executive decks, 4+1 diagrams, deployment manifests, and topology explorers.",
+      "description": "Windows desktop platform that turns architecture diagrams, blueprints, and decks into executive slide decks, 4+1 view diagrams, deployment manifests, and an interactive topology explorer.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Architecture",
+        "PowerPoint",
+        "SVG",
+        "Kubernetes",
+        "AWS"
+      ],
       "pushedAt": "2026-09-04T18:26:17Z"
     },
     {
-      "id": "public-repo-10",
+      "id": "public-repo-09",
       "repositoryName": "Archify",
       "name": "Archify",
       "description": "Self-directed C# project; no separate repository description is recorded.",
@@ -1472,20 +1495,25 @@
       "pushedAt": "2026-10-02T11:54:21Z"
     },
     {
-      "id": "public-repo-11",
+      "id": "public-repo-10",
       "repositoryName": "Arrows",
       "name": "Arrows",
-      "description": "Arrows-NoAds is the Android release target for com.abhijitojha.arrows.noads.",
+      "description": "Android release target for the ad-free Arrows game, with a documented signing and Gradle release workflow.",
       "language": "Kotlin",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Kotlin",
+        "Android",
+        "Gradle",
+        "Game"
+      ],
       "pushedAt": "2026-07-21T10:17:14Z"
     },
     {
-      "id": "public-repo-12",
+      "id": "public-repo-11",
       "repositoryName": "audio8tts",
       "name": "Audio8tts",
       "description": "Self-directed Python project; no separate repository description is recorded.",
@@ -1498,7 +1526,7 @@
       "pushedAt": "2026-10-30T17:14:22Z"
     },
     {
-      "id": "public-repo-13",
+      "id": "public-repo-12",
       "repositoryName": "AutismTracker",
       "name": "AutismTracker",
       "description": "Self-directed C# project; no separate repository description is recorded.",
@@ -1511,85 +1539,115 @@
       "pushedAt": "2026-07-22T16:27:01Z"
     },
     {
-      "id": "public-repo-14",
+      "id": "public-repo-13",
       "repositoryName": "BeautyServiceApp",
       "name": "BeautyServiceApp",
-      "description": "BeautyServiceApp is the source repository for Styvora, a multi-salon booking and operations platform designed to run within published no-cost infrastructure allowances.",
+      "description": "Multi-salon booking and operations platform with an ASP.NET Core modular API and worker, Angular customer and admin apps, and a Flutter Android app, designed to run within free-tier infrastructure allowances.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "ASP.NET Core",
+        "Angular",
+        "Flutter",
+        "Docker",
+        "Multi-tenant"
+      ],
       "pushedAt": "2026-11-11T16:33:44Z"
     },
     {
-      "id": "public-repo-15",
+      "id": "public-repo-14",
       "repositoryName": "CandyCrush",
       "name": "CandyCrush",
-      "description": "CandyCrush is a native Android match-3 game for com.aojha111.candycrush.",
+      "description": "Native Android match-3 game with cascades, striped candies, color bombs, level targets, and a hint-only ad placement.",
       "language": "Kotlin",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Kotlin",
+        "Android",
+        "Game development"
+      ],
       "pushedAt": "2026-07-16T15:44:33Z"
     },
     {
-      "id": "public-repo-16",
+      "id": "public-repo-15",
       "repositoryName": "cap-screen-record",
       "name": "Cap Screen Record",
-      "description": "Beautiful, shareable screen recordings. Open source, fast, and built for teams that want to own their data.",
+      "description": "Screen-recording desktop app for creating shareable recordings, with a native desktop stack and local-first capture.",
       "language": "Rust",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Rust",
+        "Tauri",
+        "Screen recording"
+      ],
       "pushedAt": "2026-11-11T16:22:34Z"
     },
     {
-      "id": "public-repo-17",
+      "id": "public-repo-16",
       "repositoryName": "ClaudeVSIX",
       "name": "Claude Visual Studio AI Workspace",
-      "description": "AI engineering workspace for Visual Studio 2026 — chat, memory, review, and git intelligence inside the IDE.",
+      "description": "Visual Studio 2026 extension that brings chat, memory, review, and git intelligence into the IDE, routing through Claude CLI or OpenAI/Anthropic-compatible endpoints.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "Visual Studio",
+        "WebView2",
+        "Claude",
+        "AI assistant"
+      ],
       "pushedAt": "2026-12-09T09:35:44Z"
     },
     {
-      "id": "public-repo-18",
+      "id": "public-repo-17",
       "repositoryName": "ClearWrite",
       "name": "ClearWrite Workplace English Assistant",
-      "description": "ClearWrite is a small Windows desktop assistant for clearer workplace English. It runs locally, opens in a compact draggable and resizable window, and can stay out of the way in the system tray.",
+      "description": "Local Windows writing assistant that explains words and workplace phrases, corrects sentences, and rewrites them for a manager, colleague, or HR, with no account or AI service.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "WPF",
+        "Offline",
+        "Writing"
+      ],
       "pushedAt": "2026-07-21T06:41:32Z"
     },
     {
-      "id": "public-repo-19",
+      "id": "public-repo-18",
       "repositoryName": "CopilotAsAgent",
       "name": "CopilotAsAgent",
-      "description": "A Windows tray app plus an Edge extension that exposes an OpenAI-compatible endpoint backed by your own signed-in Microsoft 365 Copilot web session, in Temporary chat.",
+      "description": "Windows tray app and Edge extension that expose an OpenAI-compatible endpoint backed by a signed-in Microsoft 365 Copilot web session for text-only agent clients.",
       "language": "JavaScript",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Node.js",
+        "Edge extension",
+        "OpenAI API",
+        "Copilot"
+      ],
       "pushedAt": "2026-11-13T15:43:10Z"
     },
     {
-      "id": "public-repo-20",
+      "id": "public-repo-19",
       "repositoryName": "CuttingGameApp",
       "name": "CuttingGameApp",
       "description": "Self-directed Batchfile project; no separate repository description is recorded.",
@@ -1602,151 +1660,187 @@
       "pushedAt": "2026-11-13T15:40:44Z"
     },
     {
-      "id": "public-repo-21",
+      "id": "public-repo-20",
       "repositoryName": "DownloadAny",
       "name": "DownloadAny",
-      "description": "A Windows desktop app that downloads video or audio from any supported URL — YouTube, X/Twitter, TikTok, Instagram, Reddit, and direct/dynamic stream links (.m3u8 HLS,.mpd DASH) — powered by yt-dlp.",
+      "description": "Windows desktop downloader for video, audio, images, and PDFs from supported sites and direct streams, with quality selection, parallel downloads, and a built-in Tor path for blocked sites.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "yt-dlp",
+        "Tor",
+        "Desktop app"
+      ],
       "pushedAt": "2026-09-23T08:17:14Z"
     },
     {
-      "id": "public-repo-22",
+      "id": "public-repo-21",
       "repositoryName": "FaundryLocal",
       "name": "Foundry Local Chat",
-      "description": "A one-click Windows desktop chat app powered by Microsoft Foundry Local. The app",
+      "description": "One-click Windows chat app powered by Microsoft Foundry Local that discovers, downloads, and runs on-device models and exposes an OpenAI-compatible endpoint for editor agent mode.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "Foundry Local",
+        "ONNX",
+        "Local AI",
+        "WinML"
+      ],
       "pushedAt": "2026-08-30T15:37:37Z"
     },
     {
-      "id": "public-repo-23",
+      "id": "public-repo-22",
       "repositoryName": "FinanceSimulator-Planner",
       "name": "FinanceSimulator Planner",
-      "description": "Flutter Android finance calculator and planner based on the reference screenshots in",
+      "description": "Flutter Android finance calculator and planner with product calculators, tabbed report and graph flows, saved plans, and PDF/Word/Excel export.",
       "language": "Dart",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "Finance"
+      ],
       "pushedAt": "2026-07-23T05:13:15Z"
     },
     {
-      "id": "public-repo-24",
+      "id": "public-repo-23",
       "repositoryName": "FinShorts",
       "name": "Financial Shorts + Presentation Studio",
-      "description": "Offline financial renderer for narrated Hindi and English shorts plus horizontal presentation decks, with word-synced captions, chart reveals, music, and ffmpeg output.",
+      "description": "Offline financial video renderer producing Hindi vertical shorts and bilingual narrated presentation decks with local TTS, word-synced captions, and chart reveals.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Kokoro TTS",
+        "ffmpeg",
+        "Matplotlib",
+        "Video"
+      ],
       "pushedAt": "2026-11-08T09:36:00Z"
     },
     {
-      "id": "public-repo-25",
+      "id": "public-repo-24",
       "repositoryName": "GeminiAsAgent",
       "name": "GeminiAsAgent",
-      "description": "Gemini As Agent is a Windows proof of concept for exposing a local Ollama/OpenAI-compatible provider while a user keeps Gemini open in their own browser session.",
+      "description": "Windows proof of concept that exposes a local OpenAI-compatible provider while driving a user's own Gemini browser session, with manual, window, and UI-automation controller modes.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Ollama",
+        "Gemini",
+        "Automation"
+      ],
       "pushedAt": "2026-07-03T20:55:13Z"
     },
     {
-      "id": "public-repo-26",
+      "id": "public-repo-25",
       "repositoryName": "GitProfileSelector",
       "name": "Git Profile Selector",
-      "description": "Self-directed C# project; no separate repository description is recorded.",
+      "description": "Self-directed C# tooling project around Git profile selection, organized as a solution with source, tests, and tools.",
       "language": "C#",
       "repositoryVisibility": "PUBLIC",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        ".NET",
+        "Git"
+      ],
       "pushedAt": "2026-09-23T09:28:28Z",
       "url": "https://github.com/aojha111/GitProfileSelector"
     },
     {
-      "id": "public-repo-27",
+      "id": "public-repo-26",
       "repositoryName": "HealthyLifeAIStudio",
       "name": "HealthyLifeAIStudio",
-      "description": "Offline-first Windows AI content studio for healthy-lifestyle Instagram content.",
+      "description": "Offline-first Windows AI content studio for healthy-lifestyle Instagram content, generating image posts and one-minute videos with local models while research stays online.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Local AI",
+        "Content studio",
+        "TTS",
+        "Image generation"
+      ],
       "pushedAt": "2026-09-26T14:31:09Z"
     },
     {
-      "id": "public-repo-28",
+      "id": "public-repo-27",
       "repositoryName": "ImageCompressor",
       "name": "Image Compressor + Converter",
-      "description": "Compress or convert images",
+      "description": "Compress or convert images with a small desktop utility.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Image processing"
+      ],
       "pushedAt": "2026-09-23T10:14:36Z"
     },
     {
-      "id": "public-repo-29",
+      "id": "public-repo-28",
       "repositoryName": "IndianLawBook",
       "name": "Indian LawBook Research",
-      "description": "A local Indian legal research application with categorized laws, landmark judgments, keyword filters, and incident-style scenario search.",
+      "description": "Local Indian legal research app with categorized laws, landmark judgments, keyword filters, and incident-style scenario search.",
       "language": "JavaScript",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "JavaScript",
+        "Node.js",
+        "Legal research",
+        "Local-first"
+      ],
       "pushedAt": "2026-07-05T19:04:18Z"
     },
     {
-      "id": "public-repo-30",
-      "repositoryName": "Interview-Problems",
-      "name": "Interview Problems",
-      "description": "Self-directed C# project; no separate repository description is recorded.",
-      "language": "C#",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": false,
-      "topics": [],
-      "pushedAt": "2026-06-22T14:34:35Z"
-    },
-    {
-      "id": "public-repo-31",
+      "id": "public-repo-29",
       "repositoryName": "Issuu-PDF-Downloader",
       "name": "Issuu PDF Downloader",
-      "description": "Issuu PDF Downloader capturing page by page",
+      "description": "Lightweight Express.js app for previewing and downloading Issuu documents as PDFs from a pasted URL.",
       "language": "HTML",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Node.js",
+        "Express",
+        "PDF"
+      ],
       "pushedAt": "2026-03-03T17:25:28Z"
     },
     {
-      "id": "public-repo-32",
+      "id": "public-repo-30",
       "repositoryName": "kilo-free-proxy",
       "name": "Kilo Free Proxy",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -1759,73 +1853,66 @@
       "pushedAt": "2026-11-06T10:22:37Z"
     },
     {
-      "id": "public-repo-33",
+      "id": "public-repo-31",
       "repositoryName": "KnowledgeHubAI",
       "name": "KnowledgeHub AI",
-      "description": "Offline-first Windows knowledge platform with cited hybrid search, document comparison, knowledge graphs, professional documentation, and generated spoken summaries.",
+      "description": "Private offline-first knowledge platform for Windows that indexes local folders, runs cited hybrid search, answers questions, compares sources, builds a knowledge graph, and generates documentation from a tray app and browser UI.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "SQLite",
+        "RAG",
+        "Local LLM",
+        "Knowledge graph"
+      ],
       "pushedAt": "2026-09-04T08:10:07Z"
     },
     {
-      "id": "public-repo-34",
+      "id": "public-repo-32",
       "repositoryName": "MeetingTranscribe",
       "name": "MeetingTranscribe",
-      "description": "Windows desktop app: drop a meeting recording (Teams/Zoom/local video), get _transcript.txt (speaker-labeled) and _summary.txt (gist, key points, decisions/action items) next to the source file. 100% local after setup.",
+      "description": "Windows desktop app that turns meeting recordings into speaker-labeled transcripts and summaries with gist, key points, decisions, and action items, fully local after setup.",
       "language": "Python",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "NeMo",
+        "Whisper",
+        "ffmpeg",
+        "Local AI"
+      ],
       "pushedAt": "2026-10-16T08:53:53Z"
     },
     {
-      "id": "public-repo-35",
+      "id": "public-repo-33",
       "repositoryName": "MeetVault",
       "name": "MeetVault Local Meeting Knowledge Vault",
-      "description": "Fully local meeting-intelligence vault producing searchable transcripts, summaries, decisions, actions, risks, spoken briefs, and exports.",
+      "description": "Fully local meeting-intelligence vault producing searchable transcripts, summaries, decisions, actions, risks, spoken briefs, and exports, powered by whisper.cpp, llama.cpp, and SQLite FTS5.",
       "language": "C#",
       "repositoryVisibility": "PUBLIC",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "WPF",
+        "whisper.cpp",
+        "llama.cpp",
+        "SQLite FTS5",
+        "Local-first"
+      ],
       "pushedAt": "2026-09-18T17:50:09Z",
       "url": "https://github.com/aojha111/MeetVault"
     },
     {
-      "id": "public-repo-36",
-      "repositoryName": "MultiThreading",
-      "name": "MultiThreading",
-      "description": "Self-directed C# project; no separate repository description is recorded.",
-      "language": "C#",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": false,
-      "topics": [],
-      "pushedAt": "2025-06-06T14:56:44Z"
-    },
-    {
-      "id": "public-repo-37",
-      "repositoryName": "NewRepo",
-      "name": "NewRepo",
-      "description": "Self-directed project; no separate repository description is recorded.",
-      "language": "",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": false,
-      "topics": [],
-      "pushedAt": "2025-06-06T08:28:36Z"
-    },
-    {
-      "id": "public-repo-38",
+      "id": "public-repo-34",
       "repositoryName": "opencode-free-proxy",
       "name": "Opencode Free Proxy",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -1838,59 +1925,63 @@
       "pushedAt": "2026-11-05T06:44:01Z"
     },
     {
-      "id": "public-repo-39",
+      "id": "public-repo-35",
       "repositoryName": "OpenCodeVSIX",
       "name": "OpenCode Visual Studio AI Workspace",
-      "description": "AI engineering workspace for Visual Studio 2026 — chat, memory, review, and git intelligence inside the IDE.",
+      "description": "Visual Studio 2026 extension that brings chat, memory, review, and git intelligence into the IDE, routing through OpenCode CLI or OpenAI/Anthropic-compatible endpoints.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "Visual Studio",
+        "WebView2",
+        "OpenCode",
+        "AI assistant"
+      ],
       "pushedAt": "2026-11-30T12:58:40Z"
     },
     {
-      "id": "public-repo-40",
-      "repositoryName": "persondata",
-      "name": "Persondata",
-      "description": "Json Parsing and removeing invalid data & property. Threesum function",
-      "language": "C#",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": false,
-      "topics": [],
-      "pushedAt": "2025-06-12T10:17:20Z"
-    },
-    {
-      "id": "public-repo-41",
+      "id": "public-repo-36",
       "repositoryName": "PhonicsClips",
       "name": "PhonicsClips Language Learning",
-      "description": "Reusable, audio-synchronized phonics mouth clips for English, Hindi, and Odia, with a simple verification webpage.",
+      "description": "Reusable audio-synchronized phonics mouth clips for English, Hindi, and Odia, each shipped as a self-contained MP4 with a verification webpage.",
       "language": "JavaScript",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "ffmpeg",
+        "Animation",
+        "Phonics"
+      ],
       "pushedAt": "2026-07-19T10:46:04Z"
     },
     {
-      "id": "public-repo-42",
+      "id": "public-repo-37",
       "repositoryName": "ProjectIntelligenceViewer",
       "name": "Project Intelligence Viewer",
-      "description": "Local repository-intelligence app indexing code and dependencies, mapping architecture, finding risks, explaining projects, and exporting reports.",
+      "description": "Windows-first local software intelligence app that discovers Git repositories, incrementally indexes source and configuration into SQLite FTS5, extracts dependency and architecture signals, and serves a desktop-style Angular UI.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "Angular",
+        "SQLite FTS5",
+        "Static analysis",
+        "Local-first"
+      ],
       "pushedAt": "2026-09-22T15:50:13Z"
     },
     {
-      "id": "public-repo-43",
+      "id": "public-repo-38",
       "repositoryName": "PromptGuides",
       "name": "PromptGuides",
       "description": "Self-directed project; no separate repository description is recorded.",
@@ -1903,7 +1994,7 @@
       "pushedAt": "2026-07-30T11:14:43Z"
     },
     {
-      "id": "public-repo-44",
+      "id": "public-repo-39",
       "repositoryName": "RapidCopy",
       "name": "RapidCopy",
       "description": "Self-directed project; the repository is currently empty.",
@@ -1916,20 +2007,7 @@
       "pushedAt": "2026-09-11T18:10:53Z"
     },
     {
-      "id": "public-repo-45",
-      "repositoryName": "ReleasedApps",
-      "name": "ReleasedApps",
-      "description": "Windows desktop utilities by aojha111. All binaries are single-file executables published here via Git LFS — download, run, no installer needed (unless noted).",
-      "language": "Batchfile",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": false,
-      "topics": [],
-      "pushedAt": "2026-11-13T15:46:05Z"
-    },
-    {
-      "id": "public-repo-46",
+      "id": "public-repo-40",
       "repositoryName": "ScreenLockActive",
       "name": "ScreenLockActive",
       "description": "Self-directed Python project; no separate repository description is recorded.",
@@ -1942,7 +2020,7 @@
       "pushedAt": "2026-10-23T07:39:43Z"
     },
     {
-      "id": "public-repo-47",
+      "id": "public-repo-41",
       "repositoryName": "SpendAnalyser",
       "name": "SpendAnalyser",
       "description": "Self-directed Kotlin project; no separate repository description is recorded.",
@@ -1955,20 +2033,7 @@
       "pushedAt": "2026-07-23T05:37:52Z"
     },
     {
-      "id": "public-repo-48",
-      "repositoryName": "SubArraySol",
-      "name": "SubArraySol",
-      "description": "Self-directed C# project; no separate repository description is recorded.",
-      "language": "C#",
-      "repositoryVisibility": "PRIVATE",
-      "isFork": false,
-      "isArchived": false,
-      "isEmpty": false,
-      "topics": [],
-      "pushedAt": "2025-06-06T14:32:58Z"
-    },
-    {
-      "id": "public-repo-49",
+      "id": "public-repo-42",
       "repositoryName": "SystemDesign",
       "name": "SystemDesign",
       "description": "Self-directed C# project; no separate repository description is recorded.",
@@ -1981,7 +2046,7 @@
       "pushedAt": "2026-06-23T19:42:56Z"
     },
     {
-      "id": "public-repo-50",
+      "id": "public-repo-43",
       "repositoryName": "TinyTune-Android-Music",
       "name": "TinyTune Android Music",
       "description": "Tiny Tunes Android music app for kids",
@@ -1994,33 +2059,44 @@
       "pushedAt": "2026-07-18T18:41:48Z"
     },
     {
-      "id": "public-repo-51",
+      "id": "public-repo-44",
       "repositoryName": "Toddler-Speech-Trainer",
       "name": "Toddler Speech Trainer",
-      "description": "Multilingual Android learning app for toddlers, focused on Odia, Hindi, and English phonetic learning through original mouth-position animation, script-aware text, and device text-to-speech playback.",
+      "description": "Multilingual Android learning app for toddlers focused on Odia, Hindi, and English phonetics, with original mouth-position animation, script-aware text, and device TTS.",
       "language": "Kotlin",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Android",
+        "Education"
+      ],
       "pushedAt": "2026-11-11T16:33:51Z"
     },
     {
-      "id": "public-repo-52",
+      "id": "public-repo-45",
       "repositoryName": "ToddlerApps",
       "name": "ToddlerApps",
-      "description": "Toddlify is an offline-first educational Flutter ecosystem for children aged 2–6. Every product is an independent Flutter application that imports the single public toddlify_core SDK.",
+      "description": "Toddlify workspace: an offline-first educational Flutter ecosystem for children aged 2-6 built on a shared core SDK.",
       "language": "Dart",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Flutter",
+        "Dart",
+        "Melos",
+        "Education"
+      ],
       "pushedAt": "2026-11-11T16:33:48Z"
     },
     {
-      "id": "public-repo-53",
+      "id": "public-repo-46",
       "repositoryName": "TradeAnalyser",
       "name": "TradeAnalyser",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -2033,46 +2109,62 @@
       "pushedAt": "2026-07-23T06:05:03Z"
     },
     {
-      "id": "public-repo-54",
+      "id": "public-repo-47",
       "repositoryName": "unlicode",
       "name": "Unlicode Offline Coding Agent",
-      "description": "Offline coding agent integration based on Void/VS Code",
+      "description": "Open-source IDE for unlimited agent tokens and requests powered by local LLMs, with a SWE agent built on the Kilo Code extension.",
       "language": "TypeScript",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "TypeScript",
+        "VS Code",
+        "Local LLM",
+        "Agent"
+      ],
       "pushedAt": "2026-06-30T15:29:42Z"
     },
     {
-      "id": "public-repo-55",
+      "id": "public-repo-48",
       "repositoryName": "VeloNet",
       "name": "VeloNet",
-      "description": "VeloNet is a.NET 9 Windows solution with a WPF dashboard, LocalSystem-compatible Windows service, named-pipe control protocol, and a fail-safe WFP session owner.",
+      "description": "Windows .NET 9 solution with a WPF dashboard, a LocalSystem-compatible service, a named-pipe control protocol, and a fail-safe WFP session owner for network control.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        ".NET 9",
+        "WPF",
+        "Windows Filtering Platform",
+        "Service"
+      ],
       "pushedAt": "2026-09-13T15:44:12Z"
     },
     {
-      "id": "public-repo-56",
+      "id": "public-repo-49",
       "repositoryName": "VideoAI_AgentKit",
       "name": "Science Video AI Agent Kit",
-      "description": "This repository is the specification and scaffolding for a Windows desktop application that generates science videos locally with one click.",
+      "description": "Specification and scaffolding for a Windows desktop app that generates science videos locally, from topic to finished MP4, with no paid AI APIs.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "Local AI",
+        "Video generation",
+        "Scaffolding"
+      ],
       "pushedAt": "2026-10-01T07:48:35Z"
     },
     {
-      "id": "public-repo-57",
+      "id": "public-repo-50",
       "repositoryName": "VideoForge",
       "name": "VideoForge",
       "description": "Self-directed Python project; no separate repository description is recorded.",
@@ -2085,34 +2177,46 @@
       "pushedAt": "2026-10-25T18:49:05Z"
     },
     {
-      "id": "public-repo-58",
+      "id": "public-repo-51",
       "repositoryName": "VidPlayLoop",
       "name": "VidPlayLoop Channel Queue",
-      "description": "A small Windows tray app that plays every video from a YouTube channel, one after another — in a visible window (Head) or silently off-screen (Headless) with optional audio. Preroll and overlay ads are blocked.",
+      "description": "Windows tray app that plays every video from a YouTube channel in sequence, visible or headless, blocking preroll and overlay ads.",
       "language": "C#",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "WebView2",
+        "Tor",
+        "YouTube"
+      ],
       "pushedAt": "2026-10-24T15:06:03Z"
     },
     {
-      "id": "public-repo-59",
+      "id": "public-repo-52",
       "repositoryName": "VMDesk",
       "name": "VMDesk Connection Manager",
-      "description": "VMDesk is an offline-first Windows x64 VM and Remote Desktop connection manager. It stores VM metadata in SQLite, stores passwords only in Windows Credential Manager, and hosts Microsoft's native RDP ActiveX control for connected sessions.",
+      "description": "Offline-first Windows x64 VM and Remote Desktop connection manager storing metadata in SQLite and passwords only in Windows Credential Manager, with native RDP sessions via the ActiveX control.",
       "language": "C#",
       "repositoryVisibility": "PUBLIC",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "C#",
+        "WPF",
+        ".NET",
+        "SQLite",
+        "RDP",
+        "Windows Credential Manager"
+      ],
       "pushedAt": "2026-09-29T15:38:29Z",
       "url": "https://github.com/aojha111/VMDesk"
     },
     {
-      "id": "public-repo-60",
+      "id": "public-repo-53",
       "repositoryName": "WhatsAppChatOpener-ChromeExtension",
       "name": "WhatsAppChatOpener ChromeExtension",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
@@ -2125,7 +2229,7 @@
       "pushedAt": "2026-06-29T17:41:45Z"
     },
     {
-      "id": "public-repo-61",
+      "id": "public-repo-54",
       "repositoryName": "whiteboard",
       "name": "Whiteboard",
       "description": "Self-directed C++ project; no separate repository description is recorded.",
@@ -2138,20 +2242,26 @@
       "pushedAt": "2026-07-19T06:01:37Z"
     },
     {
-      "id": "public-repo-62",
+      "id": "public-repo-55",
       "repositoryName": "YoutubeShorts",
       "name": "Offline Vertical Shorts Renderer",
-      "description": "One command turns a scene JSON into a finished vertical short. Fully offline: no cloud services at render time.",
+      "description": "Offline 1080x1920 short-video renderer that turns a scene JSON into a finished vertical short with local TTS, licensed photos, word-synced captions, a generated music bed, and ffmpeg encoding.",
       "language": "HTML",
       "repositoryVisibility": "PRIVATE",
       "isFork": false,
       "isArchived": false,
       "isEmpty": false,
-      "topics": [],
+      "topics": [
+        "Python",
+        "Kokoro TTS",
+        "Pillow",
+        "ffmpeg",
+        "Video"
+      ],
       "pushedAt": "2026-12-09T05:39:40Z"
     },
     {
-      "id": "public-repo-63",
+      "id": "public-repo-56",
       "repositoryName": "YoutubeVideoEditor",
       "name": "YoutubeVideoEditor",
       "description": "Self-directed JavaScript project; no separate repository description is recorded.",
